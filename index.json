@@ -1,0 +1,8 @@
+{
+  "*.wav": ["wav-v1.json"],
+  "*.wave": ["wav-v1.json"],
+  "*.bmp": ["bmp-v1.json"],
+  "*.dib": ["bmp-v1.json"],
+  "*.las": ["las-v1.json"],
+  "*.mp3": ["mp3-v1.lua"]
+}

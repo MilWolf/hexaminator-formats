@@ -1,0 +1,70 @@
+{
+  "name": "LAS",
+  "endian": "little",
+  "root": "LasFile",
+  "types": {
+    "LasFile": [
+      { "name": "FileSignature", "type": "ascii", "size": 4, "color": "#E6194B" },
+      { "name": "FileSourceId", "type": "uint16", "color": "#3CB44B" },
+      { "name": "GlobalEncoding", "type": "uint16", "color": "#4363D8" },
+      { "name": "ProjectIdGuid1", "type": "uint32", "color": "#F58231" },
+      { "name": "ProjectIdGuid2", "type": "uint16", "color": "#911EB4" },
+      { "name": "ProjectIdGuid3", "type": "uint16", "color": "#42D4F4" },
+      { "name": "ProjectIdGuid4", "type": "raw", "size": 8, "color": "#F032E6" },
+      { "name": "VersionMajor", "type": "uint8", "color": "#BFEF45" },
+      { "name": "VersionMinor", "type": "uint8", "color": "#469990" },
+      { "name": "SystemIdentifier", "type": "ascii", "size": 32, "color": "#9A6324" },
+      { "name": "GeneratingSoftware", "type": "ascii", "size": 32, "color": "#800000" },
+      { "name": "FileCreationDayOfYear", "type": "uint16", "color": "#000075" },
+      { "name": "FileCreationYear", "type": "uint16", "color": "#E6194B" },
+      { "name": "HeaderSize", "type": "uint16", "color": "#3CB44B" },
+      { "name": "OffsetToPointData", "type": "uint32", "color": "#4363D8" },
+      { "name": "NumberOfVariableLengthRecords", "type": "uint32", "color": "#F58231" },
+      { "name": "PointDataRecordFormat", "type": "uint8", "color": "#911EB4" },
+      { "name": "PointDataRecordLength", "type": "uint16", "color": "#42D4F4" },
+      { "name": "LegacyNumberOfPointRecords", "type": "uint32", "color": "#F032E6" },
+      { "name": "LegacyNumberOfPointsByReturn", "type": "uint32", "repeatCount": 5, "color": "#BFEF45" },
+      { "name": "XScaleFactor", "type": "double", "color": "#469990" },
+      { "name": "YScaleFactor", "type": "double", "color": "#9A6324" },
+      { "name": "ZScaleFactor", "type": "double", "color": "#800000" },
+      { "name": "XOffset", "type": "double", "color": "#000075" },
+      { "name": "YOffset", "type": "double", "color": "#E6194B" },
+      { "name": "ZOffset", "type": "double", "color": "#3CB44B" },
+      { "name": "MaxX", "type": "double", "color": "#4363D8" },
+      { "name": "MinX", "type": "double", "color": "#F58231" },
+      { "name": "MaxY", "type": "double", "color": "#911EB4" },
+      { "name": "MinY", "type": "double", "color": "#42D4F4" },
+      { "name": "MaxZ", "type": "double", "color": "#F032E6" },
+      { "name": "MinZ", "type": "double", "color": "#BFEF45" },
+      { "name": "HeaderTail", "type": "switch", "on": "$VersionMinor",
+        "cases": { "0": "HeaderTail10to12", "1": "HeaderTail10to12", "2": "HeaderTail10to12", "3": "HeaderTail13" },
+        "default": "HeaderTail14", "color": "#469990" },
+      { "name": "VariableLengthRecords", "type": "VariableLengthRecord",
+        "repeatCount": "$NumberOfVariableLengthRecords", "color": "#9A6324" },
+      { "name": "PointDataRecords", "type": "raw", "size": "eof", "color": "#800000" }
+    ],
+
+    "HeaderTail10to12": [],
+
+    "HeaderTail13": [
+      { "name": "StartOfWaveformDataPacketRecord", "type": "uint64", "color": "#E6194B" }
+    ],
+
+    "HeaderTail14": [
+      { "name": "StartOfWaveformDataPacketRecord", "type": "uint64", "color": "#E6194B" },
+      { "name": "StartOfFirstExtendedVariableLengthRecord", "type": "uint64", "color": "#3CB44B" },
+      { "name": "NumberOfExtendedVariableLengthRecords", "type": "uint32", "color": "#4363D8" },
+      { "name": "NumberOfPointRecords", "type": "uint64", "color": "#F58231" },
+      { "name": "NumberOfPointsByReturn", "type": "uint64", "repeatCount": 15, "color": "#911EB4" }
+    ],
+
+    "VariableLengthRecord": [
+      { "name": "Reserved", "type": "uint16", "color": "#E6194B" },
+      { "name": "UserId", "type": "ascii", "size": 16, "color": "#3CB44B" },
+      { "name": "RecordId", "type": "uint16", "color": "#4363D8" },
+      { "name": "RecordLengthAfterHeader", "type": "uint16", "color": "#F58231" },
+      { "name": "Description", "type": "ascii", "size": 32, "color": "#911EB4" },
+      { "name": "Data", "type": "raw", "size": "$RecordLengthAfterHeader", "color": "#42D4F4" }
+    ]
+  }
+}

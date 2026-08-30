@@ -1,0 +1,28 @@
+{
+  "name": "WAV",
+  "endian": "little",
+  "root": "WavFile",
+  "types": {
+    "WavFile": [
+      { "name": "ChunkID", "type": "ascii", "size": 4, "color": "#4A90D9" },
+      { "name": "ChunkSize", "type": "uint32", "color": "#7ED321" },
+      { "name": "Format", "type": "ascii", "size": 4, "color": "#F5A623" },
+      { "name": "Subchunks", "type": "RiffChunk", "repeatUntil": "eof", "color": "#BD10E0" }
+    ],
+    "RiffChunk": [
+      { "name": "ID", "type": "ascii", "size": 4, "color": "#50E3C2" },
+      { "name": "Size", "type": "uint32", "color": "#D0021B" },
+      { "name": "Data", "type": "switch", "on": "$ID", "size": "$Size",
+        "cases": { "fmt ": "FmtChunk" }, "default": "raw", "color": "#9013FE" },
+      { "name": "Padding", "type": "raw", "size": "$Size % 2", "color": "#B8B8B8" }
+    ],
+    "FmtChunk": [
+      { "name": "AudioFormat", "type": "uint16", "color": "#417505" },
+      { "name": "NumChannels", "type": "uint16", "color": "#E0527A" },
+      { "name": "SampleRate", "type": "uint32", "color": "#4A90D9" },
+      { "name": "ByteRate", "type": "uint32", "color": "#F8E71C" },
+      { "name": "BlockAlign", "type": "uint16", "color": "#8B572A" },
+      { "name": "BitsPerSample", "type": "uint16", "color": "#B10DC9" }
+    ]
+  }
+}

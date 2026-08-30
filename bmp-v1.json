@@ -1,0 +1,91 @@
+{
+  "name": "BMP",
+  "endian": "little",
+  "root": "BmpFile",
+  "types": {
+    "BmpFile": [
+      { "name": "bfType", "type": "ascii", "size": 2, "color": "#E6194B" },
+      { "name": "bfSize", "type": "uint32", "color": "#3CB44B" },
+      { "name": "bfReserved1", "type": "uint16", "color": "#4363D8" },
+      { "name": "bfReserved2", "type": "uint16", "color": "#F58231" },
+      { "name": "bfOffBits", "type": "uint32", "color": "#911EB4" },
+      { "name": "biSize", "type": "uint32", "color": "#42D4F4" },
+      { "name": "DibHeader", "type": "switch", "on": "$biSize", "size": "$biSize - 4",
+        "cases": {
+          "12": "BitmapCoreHeaderRest",
+          "40": "BitmapInfoHeaderRest",
+          "108": "BitmapV4HeaderRest",
+          "124": "BitmapV5HeaderRest"
+        },
+        "default": "raw", "color": "#F032E6" },
+      { "name": "PixelData", "type": "raw", "size": "eof", "color": "#BFEF45" }
+    ],
+    "BitmapCoreHeaderRest": [
+      { "name": "bcWidth", "type": "uint16", "color": "#E6194B" },
+      { "name": "bcHeight", "type": "uint16", "color": "#3CB44B" },
+      { "name": "bcPlanes", "type": "uint16", "color": "#4363D8" },
+      { "name": "bcBitCount", "type": "uint16", "color": "#F58231" },
+      { "name": "Palette", "type": "switch", "on": "$bcBitCount",
+        "cases": { "1": "PaletteCore2", "4": "PaletteCore16", "8": "PaletteCore256" },
+        "default": "NoPalette", "color": "#911EB4" }
+    ],
+    "PaletteCore2": [
+      { "name": "Entries", "type": "raw", "size": 6, "color": "#E6194B" }
+    ],
+    "PaletteCore16": [
+      { "name": "Entries", "type": "raw", "size": 48, "color": "#E6194B" }
+    ],
+    "PaletteCore256": [
+      { "name": "Entries", "type": "raw", "size": 768, "color": "#E6194B" }
+    ],
+    "NoPalette": [],
+    "BitmapInfoHeaderRest": [
+      { "name": "biWidth", "type": "int32", "color": "#E6194B" },
+      { "name": "biHeight", "type": "int32", "color": "#3CB44B" },
+      { "name": "biPlanes", "type": "uint16", "color": "#4363D8" },
+      { "name": "biBitCount", "type": "uint16", "color": "#F58231" },
+      { "name": "biCompression", "type": "uint32", "color": "#911EB4" },
+      { "name": "biSizeImage", "type": "uint32", "color": "#42D4F4" },
+      { "name": "biXPelsPerMeter", "type": "int32", "color": "#F032E6" },
+      { "name": "biYPelsPerMeter", "type": "int32", "color": "#BFEF45" },
+      { "name": "biClrUsed", "type": "uint32", "color": "#469990" },
+      { "name": "biClrImportant", "type": "uint32", "color": "#9A6324" },
+      { "name": "Palette", "type": "raw", "size": "$biClrUsed * 4", "color": "#800000" }
+    ],
+    "BitmapV4HeaderRest": [
+      { "name": "biWidth", "type": "int32", "color": "#E6194B" },
+      { "name": "biHeight", "type": "int32", "color": "#3CB44B" },
+      { "name": "biPlanes", "type": "uint16", "color": "#4363D8" },
+      { "name": "biBitCount", "type": "uint16", "color": "#F58231" },
+      { "name": "biCompression", "type": "uint32", "color": "#911EB4" },
+      { "name": "biSizeImage", "type": "uint32", "color": "#42D4F4" },
+      { "name": "biXPelsPerMeter", "type": "int32", "color": "#F032E6" },
+      { "name": "biYPelsPerMeter", "type": "int32", "color": "#BFEF45" },
+      { "name": "biClrUsed", "type": "uint32", "color": "#469990" },
+      { "name": "biClrImportant", "type": "uint32", "color": "#9A6324" },
+      { "name": "ColorMasks", "type": "raw", "size": 16, "color": "#800000" },
+      { "name": "ColorSpaceType", "type": "uint32", "color": "#000075" },
+      { "name": "Endpoints", "type": "raw", "size": 36, "color": "#E6194B" },
+      { "name": "Gamma", "type": "raw", "size": 12, "color": "#3CB44B" },
+      { "name": "Palette", "type": "raw", "size": "$biClrUsed * 4", "color": "#4363D8" }
+    ],
+    "BitmapV5HeaderRest": [
+      { "name": "biWidth", "type": "int32", "color": "#E6194B" },
+      { "name": "biHeight", "type": "int32", "color": "#3CB44B" },
+      { "name": "biPlanes", "type": "uint16", "color": "#4363D8" },
+      { "name": "biBitCount", "type": "uint16", "color": "#F58231" },
+      { "name": "biCompression", "type": "uint32", "color": "#911EB4" },
+      { "name": "biSizeImage", "type": "uint32", "color": "#42D4F4" },
+      { "name": "biXPelsPerMeter", "type": "int32", "color": "#F032E6" },
+      { "name": "biYPelsPerMeter", "type": "int32", "color": "#BFEF45" },
+      { "name": "biClrUsed", "type": "uint32", "color": "#469990" },
+      { "name": "biClrImportant", "type": "uint32", "color": "#9A6324" },
+      { "name": "ColorMasks", "type": "raw", "size": 16, "color": "#800000" },
+      { "name": "ColorSpaceType", "type": "uint32", "color": "#000075" },
+      { "name": "Endpoints", "type": "raw", "size": 36, "color": "#E6194B" },
+      { "name": "Gamma", "type": "raw", "size": 12, "color": "#3CB44B" },
+      { "name": "ColorManagement", "type": "raw", "size": 16, "color": "#4363D8" },
+      { "name": "Palette", "type": "raw", "size": "$biClrUsed * 4", "color": "#F58231" }
+    ]
+  }
+}
