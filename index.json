@@ -4,5 +4,6 @@
   "*.bmp": ["bmp-v1.json"],
   "*.dib": ["bmp-v1.json"],
   "*.las": ["las-v1.json"],
-  "*.mp3": ["mp3-v1.lua"]
+  "*.mp3": ["mp3-v1.lua"],
+  "*.tar": ["tar-v1.lua"]
 }
